@@ -1,2 +1,2 @@
-* @neo4j/team-dev-surface 
-/.github/ @neo4j/team-dev-surface 
+* @neo4j/team-dev-surface @neo4j/team-cypher-tools
+/.github/ @neo4j/team-dev-surface @neo4j/team-cypher-tools
