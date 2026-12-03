@@ -62,6 +62,6 @@ function getPathMatcherForRootType(
     if (!userDefinedFields.length) {
         return { userCustomResolverPattern: "*", generatedResolverPattern: "*" };
     }
-    const userCustomResolverPattern = `{${userDefinedFields.join(", ")}}`;
+    const userCustomResolverPattern = `{${userDefinedFields.join(",")}}`;
     return { userCustomResolverPattern, generatedResolverPattern: `!${userCustomResolverPattern}` };
 }
