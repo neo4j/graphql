@@ -1,5 +1,12 @@
 # @neo4j/graphql-ogm
 
+## 5.12.18
+
+### Patch Changes
+
+-   Updated dependencies [[`3752297`](https://github.com/neo4j/graphql/commit/3752297277ae89dd78c69e5246db02c27d0e09f4)]:
+    -   @neo4j/graphql@5.12.18
+
 ## 5.12.17
 
 ### Patch Changes
