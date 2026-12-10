@@ -1,5 +1,18 @@
 # @neo4j/graphql
 
+## 7.6.9
+
+### Patch Changes
+
+- [#7358](https://github.com/neo4j/graphql/pull/7358) [`6b4d460`](https://github.com/neo4j/graphql/commit/6b4d4603bcb1f0f0e5d74b42334329179dbbe287) Thanks [@a-alle](https://github.com/a-alle)! - Check jwt token exp claim on subscription events and stop sending events on if token is expired.
+  In order to avoid missing events it is the user's responsibility to ensure the jwt is valid at all times, or to create a new subscription before the jwt expires.
+
+- [`375b08e`](https://github.com/neo4j/graphql/commit/375b08e8efa39d895cb8b00ae9990c4fd52ba635) Thanks [@risset](https://github.com/risset)! - Fix `@authentication` not being applied to some root Query and Mutation fields with user-defined resolvers
+
+- [#7455](https://github.com/neo4j/graphql/pull/7455) [`43dbcf8`](https://github.com/neo4j/graphql/commit/43dbcf81ee9f498904ff3250dec646e2550db58d) Thanks [@mjfwebb](https://github.com/mjfwebb)! - Fail schema validation when a `@vector` provider's settings are `undefined` or `null` in `features.vector`, instead of failing on the first phrase query
+
+- [#7444](https://github.com/neo4j/graphql/pull/7444) [`05f2f15`](https://github.com/neo4j/graphql/commit/05f2f15125ef5e31fd205675126a04472d5035f3) Thanks [@risset](https://github.com/risset)! - Fix bug where non-list `@authentication` operations, e.g. `@authentication(operations: CREATE)` are ignored, by throwing an error when a non-list operation is provided.
+
 ## 7.6.8
 
 ### Patch Changes
