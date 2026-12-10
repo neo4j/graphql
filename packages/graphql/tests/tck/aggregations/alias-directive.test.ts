@@ -69,7 +69,7 @@ describe("Cypher Aggregations Many with Alias directive", () => {
             CALL {
               MATCH (this:Movie)
               WITH DISTINCT this
-              RETURN {min: apoc.date.convertFormat(toString(min(this._createdAt)), 'iso_zoned_date_time', 'iso_offset_date_time'), max: apoc.date.convertFormat(toString(max(this._createdAt)), 'iso_zoned_date_time', 'iso_offset_date_time')} AS var2
+              RETURN {min: min(this._createdAt), max: max(this._createdAt)} AS var2
             }
             RETURN {aggregate: {node: {title: var0, imdbRating: var1, createdAt: var2}}} AS this"
         `);

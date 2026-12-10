@@ -24,7 +24,6 @@ import { CountField } from "../ast/fields/aggregation-fields/CountField";
 import { DeprecatedAggregationAttributeField } from "../ast/fields/aggregation-fields/DeprecatedAggregationAttributeField";
 import { DeprecatedCountField } from "../ast/fields/aggregation-fields/DeprecatedCountField";
 import { AttributeField } from "../ast/fields/attribute-fields/AttributeField";
-import { DateTimeField } from "../ast/fields/attribute-fields/DateTimeField";
 import type { ConnectionReadOperation } from "../ast/operations/ConnectionReadOperation";
 import type { CompositeConnectionReadOperation } from "../ast/operations/composite/CompositeConnectionReadOperation";
 import { isConcreteEntity } from "../utils/is-concrete-entity";
@@ -231,13 +230,6 @@ export class FieldFactory {
                 attribute,
                 context,
                 cypherAnnotation,
-            });
-        }
-
-        if (attribute.typeHelper.isDateTime()) {
-            return new DateTimeField({
-                attribute,
-                alias: field.alias,
             });
         }
 
