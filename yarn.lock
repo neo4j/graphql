@@ -2607,7 +2607,7 @@ __metadata:
     typescript: "npm:5.9.3"
     typescript-memoize: "npm:^1.1.1"
     vitest: "npm:4.1.12"
-    ws: "npm:8.22.0"
+    ws: "npm:8.23.0"
   peerDependencies:
     graphql: ^16.0.0
     neo4j-driver: ^5.8.0 || ^6.0.0
@@ -18894,22 +18894,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"ws@npm:8.22.0":
-  version: 8.22.0
-  resolution: "ws@npm:8.22.0"
-  peerDependencies:
-    bufferutil: ^4.0.1
-    utf-8-validate: ">=5.0.2"
-  peerDependenciesMeta:
-    bufferutil:
-      optional: true
-    utf-8-validate:
-      optional: true
-  checksum: 10c0/7304d14ef38898dd366a528a85e2da389c4eebf30f4ce8a007bd2dce6025f9b619cefe44fe2354f0bad0ec541b1c9a4da06a3f3e046ab56f01fd52d5784ecfb2
-  languageName: node
-  linkType: hard
-
-"ws@npm:^8.16.0, ws@npm:^8.2.2, ws@npm:^8.21.0":
+"ws@npm:8.23.0, ws@npm:^8.16.0, ws@npm:^8.2.2, ws@npm:^8.21.0":
   version: 8.23.0
   resolution: "ws@npm:8.23.0"
   peerDependencies:
