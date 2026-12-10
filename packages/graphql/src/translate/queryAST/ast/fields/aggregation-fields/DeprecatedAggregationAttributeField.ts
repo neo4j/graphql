@@ -6,7 +6,6 @@
 import Cypher from "@neo4j/cypher-builder";
 import type { AttributeAdapter } from "../../../../../schema-model/attribute/model-adapters/AttributeAdapter";
 import { filterFields, renameFields } from "../../../../../utils/utils";
-import { apocWrapper } from "../../../../utils/apoc-wrapper";
 import type { QueryASTNode } from "../../QueryASTNode";
 import { AggregationField } from "./AggregationField";
 
@@ -83,8 +82,8 @@ export class DeprecatedAggregationAttributeField extends AggregationField {
         if (this.attribute.typeHelper.isDateTime()) {
             return new Cypher.Map(
                 this.filterProjection({
-                    min: this.createDatetimeProjection(Cypher.min(target)),
-                    max: this.createDatetimeProjection(Cypher.max(target)),
+                    min: Cypher.min(target),
+                    max: Cypher.max(target),
                 })
             );
         }
@@ -112,9 +111,5 @@ export class DeprecatedAggregationAttributeField extends AggregationField {
     private filterProjection(projectionFields: Record<string, Cypher.Expr>): Record<string, Cypher.Expr> {
         const filteredFields = filterFields(projectionFields, Object.keys(this.aggregationProjection));
         return renameFields(filteredFields, this.aggregationProjection);
-    }
-
-    private createDatetimeProjection(expr: Cypher.Expr) {
-        return apocWrapper.convertFormat(expr, "iso_zoned_date_time", "iso_offset_date_time");
     }
 }

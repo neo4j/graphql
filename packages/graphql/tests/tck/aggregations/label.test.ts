@@ -76,7 +76,7 @@ describe("Cypher Aggregations Many while Alias fields", () => {
             CALL {
               MATCH (this:Film)
               WITH DISTINCT this
-              RETURN {_min: apoc.date.convertFormat(toString(min(this.createdAt)), 'iso_zoned_date_time', 'iso_offset_date_time'), _max: apoc.date.convertFormat(toString(max(this.createdAt)), 'iso_zoned_date_time', 'iso_offset_date_time')} AS var2
+              RETURN {_min: min(this.createdAt), _max: max(this.createdAt)} AS var2
             }
             RETURN {aggregate: {node: {_title: var0, _imdbRating: var1, _createdAt: var2}}} AS this"
         `);
@@ -128,7 +128,7 @@ describe("Cypher Aggregations Many while Alias fields", () => {
             CALL {
               MATCH (this:Actor&Person&Alien)
               WITH DISTINCT this
-              RETURN {_min: apoc.date.convertFormat(toString(min(this.createdAt)), 'iso_zoned_date_time', 'iso_offset_date_time'), _max: apoc.date.convertFormat(toString(max(this.createdAt)), 'iso_zoned_date_time', 'iso_offset_date_time')} AS var2
+              RETURN {_min: min(this.createdAt), _max: max(this.createdAt)} AS var2
             }
             RETURN {aggregate: {node: {_name: var0, _imdbRating: var1, _createdAt: var2}}} AS this"
         `);

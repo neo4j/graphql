@@ -4,8 +4,22 @@
  */
 
 import Cypher from "@neo4j/cypher-builder";
+import type { Neo4jDatabaseInfo } from "../../classes/Neo4jDatabaseInfo";
+import { Neo4jGraphQLError } from "../../classes/Error";
 
 export const apocWrapper = {
+    /** Whether the database supports the APOC functions used in the generated Cypher (`apoc.util.validate*`). */
+    isAvailable(dbInfo: Neo4jDatabaseInfo | undefined): boolean {
+        return !dbInfo?.isRelate();
+    },
+    /** Throws a descriptive error if APOC is not available, as `feature` cannot be translated to Cypher without it. */
+    assertAvailable(dbInfo: Neo4jDatabaseInfo | undefined, feature: string, hint: string): void {
+        if (!this.isAvailable(dbInfo)) {
+            throw new Neo4jGraphQLError(
+                `${feature} require APOC (apoc.util.validate), which is not available on Relate (${dbInfo?.toString()}). ${hint}`
+            );
+        }
+    },
     validatePredicate(predicate: Cypher.Predicate, message: string): Cypher.Function {
         return new Cypher.Function("apoc.util.validatePredicate", [
             predicate,
@@ -19,12 +33,5 @@ export const apocWrapper = {
         params: Cypher.List | Cypher.Literal | Cypher.Map = new Cypher.List([])
     ): Cypher.VoidProcedure {
         return new Cypher.VoidProcedure("apoc.util.validate", [predicate, new Cypher.Literal(message), params]);
-    },
-    convertFormat(temporalParam: Cypher.Expr, currentFormat: string, convertTo = "yyyy-MM-dd"): Cypher.Function {
-        return new Cypher.Function("apoc.date.convertFormat", [
-            Cypher.toString(temporalParam), // NOTE: should this be `toString` by default?
-            new Cypher.Literal(currentFormat),
-            new Cypher.Literal(convertTo),
-        ]);
     },
 };
