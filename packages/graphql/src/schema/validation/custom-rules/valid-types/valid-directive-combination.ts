@@ -17,34 +17,7 @@
  * limitations under the License.
  */
 
-import type {
-    ASTNode,
-    ASTVisitor,
-    DirectiveNode,
-    EnumTypeDefinitionNode,
-    EnumTypeExtensionNode,
-    EnumValueDefinitionNode,
-    FieldDefinitionNode,
-    FieldNode,
-    FragmentDefinitionNode,
-    FragmentSpreadNode,
-    InlineFragmentNode,
-    InputObjectTypeDefinitionNode,
-    InputObjectTypeExtensionNode,
-    InputValueDefinitionNode,
-    InterfaceTypeDefinitionNode,
-    InterfaceTypeExtensionNode,
-    ObjectTypeDefinitionNode,
-    ObjectTypeExtensionNode,
-    OperationDefinitionNode,
-    ScalarTypeDefinitionNode,
-    ScalarTypeExtensionNode,
-    SchemaDefinitionNode,
-    SchemaExtensionNode,
-    UnionTypeDefinitionNode,
-    UnionTypeExtensionNode,
-    VariableDefinitionNode,
-} from "graphql";
+import type { ASTNode, ASTVisitor, DirectiveNode } from "graphql";
 import { Kind, isTypeDefinitionNode, isTypeExtensionNode } from "graphql";
 import type { SDLValidationContext } from "graphql/validation/ValidationContext";
 import {
@@ -57,30 +30,8 @@ import { DocumentValidationError, assertValid, createGraphQLError } from "../uti
 import type { ObjectOrInterfaceWithExtensions } from "../utils/path-parser";
 import { getPathToNode } from "../utils/path-parser";
 
-type ASTNodeWithDirectives =
-    | OperationDefinitionNode
-    | VariableDefinitionNode
-    | FieldNode
-    | FragmentSpreadNode
-    | InlineFragmentNode
-    | FragmentDefinitionNode
-    | SchemaDefinitionNode
-    | ScalarTypeDefinitionNode
-    | ObjectTypeDefinitionNode
-    | FieldDefinitionNode
-    | InputValueDefinitionNode
-    | InterfaceTypeDefinitionNode
-    | UnionTypeDefinitionNode
-    | EnumTypeDefinitionNode
-    | EnumValueDefinitionNode
-    | InputObjectTypeDefinitionNode
-    | SchemaExtensionNode
-    | ScalarTypeExtensionNode
-    | ObjectTypeExtensionNode
-    | InterfaceTypeExtensionNode
-    | UnionTypeExtensionNode
-    | EnumTypeExtensionNode
-    | InputObjectTypeExtensionNode;
+type ASTNodeWithDirectives = Extract<ASTNode, { readonly directives?: readonly DirectiveNode[] }>;
+
 export function DirectiveCombinationValid(context: SDLValidationContext): ASTVisitor {
     const typeToDirectivesPerFieldMap = new Map<string, Map<string, readonly DirectiveNode[]>>();
     const typeToDirectivesMap = new Map<string, readonly DirectiveNode[]>();
