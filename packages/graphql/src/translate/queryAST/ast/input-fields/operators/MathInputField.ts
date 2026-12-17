@@ -37,6 +37,10 @@ export class MathInputField extends ParamInputField {
     }
 
     public getSubqueries(queryASTContext: QueryASTContext<Cypher.Node>): Cypher.Clause[] {
+        if (!apocWrapper.isAvailable(queryASTContext.neo4jGraphQLContext.neo4jDatabaseInfo)) {
+            // Without APOC the NULL and 32 bit overflow checks are skipped: operating on a NULL property leaves it NULL
+            return [];
+        }
         const prop = this.getLeftExpression(queryASTContext);
 
         const bitSize = this.attribute.typeHelper.isInt() ? 32 : 64;

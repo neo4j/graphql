@@ -44,6 +44,11 @@ export class AuthorizationFiltersDeprecated extends Filter {
             const predicate = this.conditionForEvaluation
                 ? Cypher.and(this.conditionForEvaluation, Cypher.not(validateInnerPredicate))
                 : Cypher.not(validateInnerPredicate);
+            apocWrapper.assertAvailable(
+                context.neo4jGraphQLContext.neo4jDatabaseInfo,
+                "@authorization validate rules",
+                "Use @authorization filter rules instead, or enforce this rule in your application."
+            );
             validatePredicate = apocWrapper.validatePredicate(predicate, AUTH_FORBIDDEN_ERROR);
         }
 

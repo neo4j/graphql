@@ -23,6 +23,10 @@ export class PopInputField extends ParamInputField {
     }
 
     public getPredicate(queryASTContext: QueryASTContext<Cypher.Node>): Cypher.Predicate | undefined {
+        if (!apocWrapper.isAvailable(queryASTContext.neo4jGraphQLContext.neo4jDatabaseInfo)) {
+            // Without APOC the NULL check is skipped: popping from a NULL list leaves it NULL
+            return;
+        }
         const expr = this.getLeftExpression(queryASTContext);
         return apocWrapper.validatePredicate(Cypher.isNull(expr), `Property ${this.attribute.name} cannot be NULL`);
     }

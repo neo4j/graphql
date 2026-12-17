@@ -57,6 +57,11 @@ export class Neo4jDatabaseInfo {
     isAura(): boolean {
         return this.rawVersion.includes("aura");
     }
+
+    /** Relate (embedded openCypher database) reports its kernel version as `<version>-relate` */
+    isRelate(): boolean {
+        return this.rawVersion.toLowerCase().includes("relate");
+    }
 }
 
 export async function getNeo4jDatabaseInfo(executor: Executor): Promise<Neo4jDatabaseInfo> {

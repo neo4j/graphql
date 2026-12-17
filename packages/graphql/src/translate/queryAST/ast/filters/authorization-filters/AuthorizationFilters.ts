@@ -43,6 +43,11 @@ export class AuthorizationFilters extends QueryASTNode {
             const predicate = this.conditionForEvaluation
                 ? Cypher.and(this.conditionForEvaluation, Cypher.not(validationPredicate))
                 : Cypher.not(validationPredicate);
+            apocWrapper.assertAvailable(
+                context.neo4jGraphQLContext.neo4jDatabaseInfo,
+                "@authorization validate rules",
+                "Use @authorization filter rules instead, or enforce this rule in your application."
+            );
             return apocWrapper.validate(predicate, AUTH_FORBIDDEN_ERROR);
         }
 
