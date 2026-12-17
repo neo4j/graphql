@@ -1,5 +1,11 @@
 # @neo4j/graphql
 
+## 5.12.18
+
+### Patch Changes
+
+-   [#7430](https://github.com/neo4j/graphql/pull/7430) [`3752297`](https://github.com/neo4j/graphql/commit/3752297277ae89dd78c69e5246db02c27d0e09f4) Thanks [@renovate](https://github.com/apps/renovate)! - Fix `@authentication` not being applied to some root Query and Mutation fields with user-defined resolvers
+
 ## 5.12.17
 
 ### Patch Changes
