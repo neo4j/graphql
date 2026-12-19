@@ -5,7 +5,7 @@
 
 import type { ValueNode } from "graphql";
 import { GraphQLError, GraphQLScalarType, Kind } from "graphql";
-import type neo4j from "neo4j-driver";
+import type { DateTime } from "neo4j-driver";
 import { isDateTime } from "neo4j-driver";
 
 export const GraphQLDateTime = new GraphQLScalarType({
@@ -13,11 +13,15 @@ export const GraphQLDateTime = new GraphQLScalarType({
     description: "A date and time, represented as an ISO-8601 string",
     serialize: (outputValue: unknown) => {
         if (typeof outputValue === "string") {
-            return new Date(outputValue).toISOString();
+            return parseDateTimeString(outputValue).toISOString();
         }
 
         if (isDateTime(outputValue as object)) {
-            return new Date((outputValue as typeof neo4j.types.DateTime).toString()).toISOString();
+            const dateTime = outputValue as DateTime;
+            if (dateTime.timeZoneOffsetSeconds !== undefined && dateTime.timeZoneOffsetSeconds !== null) {
+                return dateTime.toStandardDate().toISOString();
+            }
+            return parseDateTimeString(dateTime.toString()).toISOString();
         }
 
         throw new GraphQLError(`DateTime cannot represent value: ${outputValue}`);
@@ -43,3 +47,8 @@ export const GraphQLDateTime = new GraphQLScalarType({
         return ast.value;
     },
 });
+
+/** Parses an ISO-8601 date time string, ignoring any trailing time zone id such as `[Europe/London]` */
+function parseDateTimeString(value: string): Date {
+    return new Date(value.replace(/\[[^\]]*\]$/, ""));
+}
