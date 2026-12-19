@@ -44,7 +44,7 @@ describe("Cypher Aggregations DateTime", () => {
             CALL {
               MATCH (this:Movie)
               WITH DISTINCT this
-              RETURN {min: apoc.date.convertFormat(toString(min(this.createdAt)), 'iso_zoned_date_time', 'iso_offset_date_time')} AS var0
+              RETURN {min: min(this.createdAt)} AS var0
             }
             RETURN {aggregate: {node: {createdAt: var0}}} AS this"
         `);
@@ -74,7 +74,7 @@ describe("Cypher Aggregations DateTime", () => {
             CALL {
               MATCH (this:Movie)
               WITH DISTINCT this
-              RETURN {max: apoc.date.convertFormat(toString(max(this.createdAt)), 'iso_zoned_date_time', 'iso_offset_date_time')} AS var0
+              RETURN {max: max(this.createdAt)} AS var0
             }
             RETURN {aggregate: {node: {createdAt: var0}}} AS this"
         `);
@@ -105,7 +105,7 @@ describe("Cypher Aggregations DateTime", () => {
             CALL {
               MATCH (this:Movie)
               WITH DISTINCT this
-              RETURN {min: apoc.date.convertFormat(toString(min(this.createdAt)), 'iso_zoned_date_time', 'iso_offset_date_time'), max: apoc.date.convertFormat(toString(max(this.createdAt)), 'iso_zoned_date_time', 'iso_offset_date_time')} AS var0
+              RETURN {min: min(this.createdAt), max: max(this.createdAt)} AS var0
             }
             RETURN {aggregate: {node: {createdAt: var0}}} AS this"
         `);
