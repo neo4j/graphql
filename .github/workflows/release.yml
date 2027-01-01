@@ -37,12 +37,12 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with:
-          node-version: 26.13.0
+          node-version: 26.15.1
           registry-url: https://registry.npmjs.org
           package-manager-cache: false
 
       - name: Update npm # Need at least 11.5.1 for OIDC publishing. Pinned to v11: npm 12 changed `npm info --json` output and "already published" errors, breaking `changeset publish` (https://github.com/changesets/changesets/issues/2099)
-        run: npm install -g npm@11.21.1
+        run: npm install -g npm@11.21.3
 
       - name: Install Dependencies
         run: yarn
