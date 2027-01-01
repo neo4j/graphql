@@ -16,7 +16,7 @@ jobs:
 
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-      - uses: reviewdog/action-actionlint@6a9ff88b9bb9c12ff3d7340e267f0f59effaa7cd # v1.80.1
+      - uses: reviewdog/action-actionlint@d45c560fb3782db3d1dfa463ee1922f9ece3efa5 # v1.85.3
         with:
           reporter: github-check
           fail_on_error: true

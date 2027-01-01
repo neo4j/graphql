@@ -39,7 +39,7 @@
     "author": "Neo4j Inc.",
     "devDependencies": {
         "@neo4j/graphql": "^7.0.0",
-        "@types/node": "26.6.6",
+        "@types/node": "26.6.12",
         "@types/pluralize": "0.0.33",
         "typescript": "5.9.3",
         "vitest": "4.1.12"
