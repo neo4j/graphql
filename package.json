@@ -24,7 +24,7 @@
     },
     "devDependencies": {
         "@eslint-community/eslint-plugin-eslint-comments": "3.2.1",
-        "@tsconfig/node24": "24.0.5",
+        "@tsconfig/node26": "26.0.0",
         "@typescript-eslint/eslint-plugin": "8.71.2",
         "@typescript-eslint/parser": "8.71.2",
         "@vitest/coverage-v8": "4.1.12",
