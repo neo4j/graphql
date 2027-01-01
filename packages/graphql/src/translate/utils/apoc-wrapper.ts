@@ -20,11 +20,4 @@ export const apocWrapper = {
     ): Cypher.VoidProcedure {
         return new Cypher.VoidProcedure("apoc.util.validate", [predicate, new Cypher.Literal(message), params]);
     },
-    convertFormat(temporalParam: Cypher.Expr, currentFormat: string, convertTo = "yyyy-MM-dd"): Cypher.Function {
-        return new Cypher.Function("apoc.date.convertFormat", [
-            Cypher.toString(temporalParam), // NOTE: should this be `toString` by default?
-            new Cypher.Literal(currentFormat),
-            new Cypher.Literal(convertTo),
-        ]);
-    },
 };

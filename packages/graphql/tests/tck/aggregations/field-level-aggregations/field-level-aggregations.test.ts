@@ -216,7 +216,7 @@ describe("Field Level Aggregations", () => {
               CALL (this) {
                 MATCH (this)-[this0:ACTED_IN]->(this1:Movie)
                 WITH DISTINCT this1
-                RETURN {min: apoc.date.convertFormat(toString(min(this1.released)), 'iso_zoned_date_time', 'iso_offset_date_time')} AS var2
+                RETURN {min: min(this1.released)} AS var2
               }
               RETURN {aggregate: {node: {released: var2}}} AS var3
             }
